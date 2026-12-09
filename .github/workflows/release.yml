@@ -89,17 +89,17 @@ jobs:
       matrix:
         include:
           - rid: win-x64
-            os: windows-latest
+            os: windows-2025
           - rid: win-arm64
-            os: windows-latest
+            os: windows-2025
           - rid: linux-x64
-            os: ubuntu-latest
+            os: ubuntu-24.04 # Preserve compatibility with older x64 CPUs.
           - rid: linux-arm64
-            os: ubuntu-24.04-arm # not ubuntu-lates, that is x64 only!
+            os: ubuntu-24.04-arm # not ubuntu-latest, that is x64 only!
           - rid: osx-x64
-            os: macos-latest
+            os: macos-15
           - rid: osx-arm64
-            os: macos-latest
+            os: macos-15
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
