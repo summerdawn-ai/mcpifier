@@ -141,9 +141,10 @@ internal static class ConfigurationBuilderExtensions
     /// <returns>The source position, or <see langword="null"/> when no matching source exists.</returns>
     private static int? GetEnvironmentVariablesPosition(this IConfigurationBuilder configurationBuilder)
     {
+        // .NET hosts load prefixed environment variables before local JSON and application environment variables after it.
         int position = configurationBuilder.Sources
             .ToList()
-            .FindIndex(source => source.GetType().Name == "EnvironmentVariablesConfigurationSource");
+            .FindLastIndex(source => source.GetType().Name == "EnvironmentVariablesConfigurationSource");
 
         return position < 0 ? null : position;
     }
