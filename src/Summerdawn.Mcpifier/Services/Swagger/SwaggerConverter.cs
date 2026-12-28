@@ -24,8 +24,8 @@ public class SwaggerConverter(IHttpClientFactory httpClientFactory, ILogger<Swag
     /// </summary>
     /// <param name="swaggerFileNameOrUrl">The file name or URL of the Swagger/OpenAPI specification.</param>
     /// <param name="outputFileName">The output file name, default "mappings.json".</param>
-    [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "SwaggerConverterJsonContext supports all types in MinimalOptionsWrapper")]
-    [UnconditionalSuppressMessage("Trimming", "IL3050", Justification = "SwaggerConverterJsonContext supports all types in MinimalOptionsWrapper")]
+    [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "MappingsJsonContext supports all types in MappingsSectionWrapper")]
+    [UnconditionalSuppressMessage("Trimming", "IL3050", Justification = "MappingsJsonContext supports all types in MappingsSectionWrapper")]
     public async Task LoadAndConvertAsync(string swaggerFileNameOrUrl, string? outputFileName = null)
     {
         outputFileName ??= "mappings.json";
@@ -44,9 +44,8 @@ public class SwaggerConverter(IHttpClientFactory httpClientFactory, ILogger<Swag
 
             logger.LogInformation("Created {Count} tool mappings from Swagger specification '{Source}'.", swaggerTools.Count, swaggerFileNameOrUrl);
 
-            // Save tools as mappings.json - use minimal options structure with
-            // custom serializer to avoid writing null values or empty properties.
-            var minimalOptions = new MinimalOptionsWrapper
+            // Save tools and the optional REST base address as mappings.json.
+            var mappingsSectionWrapper = new MappingsSectionWrapper
             {
                 Mcpifier = new()
                 {
@@ -57,7 +56,7 @@ public class SwaggerConverter(IHttpClientFactory httpClientFactory, ILogger<Swag
 
             // Serialize with relaxed JSON escaping so that
             // " and & in body and query templates are not escaped.
-            string mappingsJson = JsonSerializer.Serialize<MinimalOptionsWrapper>(minimalOptions, MinimalOptionsJsonContext.JsonOptions);
+            string mappingsJson = JsonSerializer.Serialize<MappingsSectionWrapper>(mappingsSectionWrapper, MappingsJsonContext.JsonOptions);
 
             await File.WriteAllTextAsync(outputFileName, mappingsJson);
 

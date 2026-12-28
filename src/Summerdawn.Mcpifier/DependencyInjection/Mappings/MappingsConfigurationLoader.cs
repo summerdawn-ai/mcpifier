@@ -27,8 +27,8 @@ internal class MappingsConfigurationLoader(IEnumerable<MappingsConfigurationSour
                 string mappingsJson = File.ReadAllText(source.FileName);
 
                 // Deserialize into tools and REST section.
-                var mappingsOptions = JsonSerializer.Deserialize<MinimalOptionsWrapper>(mappingsJson, MinimalOptionsJsonContext.Default.MinimalOptionsWrapper)?.Mcpifier;
-                var (mappingsTools, mappingsBaseAddress) = (mappingsOptions?.Tools ?? [], mappingsOptions?.Rest?.BaseAddress);
+                var mappingsSection = JsonSerializer.Deserialize<MappingsSectionWrapper>(mappingsJson, MappingsJsonContext.Default.MappingsSectionWrapper)?.Mcpifier;
+                var (mappingsTools, mappingsBaseAddress) = (mappingsSection?.Tools ?? [], mappingsSection?.Rest?.BaseAddress);
 
                 // Merge tools into options, preferring mappings.
                 options.Tools = mappingsTools.UnionBy(options.Tools, t => t.Mcp.Name).ToList();
