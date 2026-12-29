@@ -3,13 +3,13 @@ using System.Text.Json.Serialization;
 namespace Summerdawn.Mcpifier.Configuration;
 
 /// <summary>
-/// Minimal version of <see cref="McpifierOptions"/> for JSON (de-)serialization of mappings.json.
+/// Represents the <c>Mcpifier</c> section of <c>mappings.json</c>.
 /// </summary>
-internal class MinimalOptions
+internal class MappingsSection
 {
     [JsonPropertyName(nameof(Rest))]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public MinimalRestSection? Rest { get; set; }
+    public MappingsRestSection? Rest { get; set; }
 
     /// <summary>
     /// Gets or sets the list of tool definitions.
@@ -20,9 +20,9 @@ internal class MinimalOptions
 }
 
 /// <summary>
-/// Minimal version of <see cref="McpifierRestSection"/> for serialization.
+/// Represents the <c>Rest</c> section of <c>mappings.json</c>.
 /// </summary>
-internal class MinimalRestSection
+internal class MappingsRestSection
 {
     /// <summary>
     /// Gets or sets the base address for REST API calls. Can be absolute or relative.
@@ -33,10 +33,10 @@ internal class MinimalRestSection
 }
 
 /// <summary>
-/// Wrapper for <see cref="MinimalOptions"/> for serialization as "Mcpifier" root element.
+/// Represents the root of a <c>mappings.json</c> file.
 /// </summary>
-internal class MinimalOptionsWrapper
+internal class MappingsSectionWrapper
 {
     [JsonPropertyName(nameof(Mcpifier))]
-    public MinimalOptions Mcpifier { get; set; } = new();
+    public MappingsSection Mcpifier { get; set; } = new();
 }
